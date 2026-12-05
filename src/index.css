@@ -1,0 +1,972 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #07111e;
+  color: #f8fafc;
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+#root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.najm-overlay {
+  --home-pill-bg: #0d7a5f;
+  --home-pill-fg: #fef08a;
+  --away-pill-bg: #c81e3a;
+  --away-pill-fg: #f8fafc;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* TITLE SCREEN */
+.najm-title-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 28px 20px 36px;
+  background: linear-gradient(180deg, rgba(7, 17, 30, 0.15) 0%, rgba(7, 17, 30, 0.82) 100%);
+  pointer-events: auto;
+}
+
+.najm-title-card {
+  width: min(640px, 94vw);
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: rgba(8, 17, 31, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.najm-crest-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.najm-crest-svg {
+  flex-shrink: 0;
+}
+
+.najm-title-ar {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: 0.04em;
+}
+
+.najm-title-en {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.najm-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.najm-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.najm-btn-primary,
+.najm-btn-secondary {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.najm-btn-primary {
+  flex: 1 1 220px;
+  background: #10b981;
+  color: #042f2e;
+}
+
+.najm-btn-primary:hover {
+  background: #34d399;
+}
+
+.najm-btn-primary:active,
+.najm-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.najm-btn-secondary {
+  flex: 1 1 220px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.najm-btn-secondary:hover {
+  background: #334155;
+}
+
+.najm-hint-line {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  padding-top: 10px;
+}
+
+/* IN-MATCH BROADCAST HUD */
+.najm-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.najm-top-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.najm-scorebug {
+  background: rgba(8, 17, 31, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.najm-sb-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.najm-team-pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.najm-team-pill.home {
+  background: var(--home-pill-bg);
+  color: var(--home-pill-fg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.najm-team-pill.away {
+  background: var(--away-pill-bg);
+  color: var(--away-pill-fg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.najm-score-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  min-width: 14px;
+  text-align: center;
+}
+
+.najm-score-sep {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.najm-clock {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #facc15;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.najm-half-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.najm-player-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+
+.najm-player-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.najm-stamina-track {
+  width: 66px;
+  height: 5px;
+  border-radius: 3px;
+  background: #1e293b;
+  overflow: hidden;
+}
+
+.najm-stamina-fill {
+  width: 100%;
+  height: 100%;
+  background: #10b981;
+  transition: width 0.08s linear;
+}
+
+.najm-offside-badge {
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.najm-utility-dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.najm-chip-btn {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  background: rgba(8, 17, 31, 0.88);
+  color: #e2e8f0;
+  padding: 7px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.najm-chip-btn:hover:not(:disabled) {
+  background: #1e293b;
+  border-color: #facc15;
+}
+
+.najm-chip-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* EVENT BANNER & SHOT METER */
+.najm-banner {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 24px;
+  border-radius: 10px;
+  background: rgba(6, 78, 59, 0.94);
+  border: 2px solid #facc15;
+  color: #ffffff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.najm-shot-meter {
+  position: absolute;
+  bottom: 210px;
+  right: 26px;
+  width: 164px;
+  background: rgba(8, 17, 31, 0.92);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+.najm-shot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.najm-shot-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fda4af;
+}
+
+.najm-shot-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fde047;
+}
+
+.najm-shot-track {
+  width: 100%;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.najm-shot-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #facc15, #f43f5e);
+}
+
+@keyframes najmShotPowerCharge {
+  0% {
+    width: 8%;
+  }
+  55% {
+    width: 72%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.najm-shot-meter.is-charging .najm-shot-fill {
+  animation: najmShotPowerCharge var(--shot-charge-duration, 720ms) linear forwards;
+}
+
+/* REAL-TIME TACTICAL OVERLAY (CSS TRANSITIONS) */
+.najm-tactical-overlay {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 224px;
+  padding: 7px 8px 8px;
+  border-radius: 10px;
+  background: rgba(7, 17, 30, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.najm-tac-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.najm-tac-form-tag {
+  color: #facc15;
+}
+
+.najm-tac-pitch {
+  position: relative;
+  width: 100%;
+  height: 108px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #0b4f34 0%, #0e6141 50%, #0b4f34 100%);
+  border: 1.5px solid rgba(248, 250, 252, 0.45);
+  overflow: hidden;
+}
+
+.najm-tac-midline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(248, 250, 252, 0.35);
+}
+
+.najm-tac-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(248, 250, 252, 0.35);
+}
+
+.najm-tac-box {
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 54px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(248, 250, 252, 0.32);
+}
+
+.najm-tac-box.left {
+  left: -1px;
+}
+
+.najm-tac-box.right {
+  right: -1px;
+}
+
+.najm-tac-vectors,
+.najm-tac-players {
+  position: absolute;
+  inset: 0;
+}
+
+.najm-tac-vector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.95), rgba(56, 189, 248, 0.2));
+  transform-origin: 0 50%;
+  border-radius: 2px;
+  transition: transform 0.12s linear, width 0.12s linear, opacity 0.15s ease;
+  will-change: transform, width;
+}
+
+.najm-tac-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.12s linear, background-color 0.2s ease, border-color 0.15s ease;
+  will-change: transform;
+}
+
+.najm-tac-dot.home {
+  background: var(--home-pill-bg);
+}
+
+.najm-tac-dot.away {
+  background: var(--away-pill-bg);
+}
+
+.najm-tac-dot.is-gk {
+  border-color: #facc15;
+}
+
+.najm-tac-dot.is-active {
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border: 2px solid #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+  z-index: 3;
+}
+
+.najm-tac-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #0f172a;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.85);
+  transition: transform 0.08s linear;
+  z-index: 4;
+}
+
+@media (max-width: 560px) {
+  .najm-tactical-overlay {
+    width: 164px;
+    bottom: 14px;
+  }
+  .najm-tac-pitch {
+    height: 82px;
+  }
+}
+
+/* SETTINGS DRAWER */
+.najm-settings-drawer {
+  position: absolute;
+  top: 62px;
+  right: 14px;
+  width: 282px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(8, 17, 31, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.najm-drawer-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: 0.06em;
+}
+
+.najm-drawer-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 2px 0;
+}
+
+.najm-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.najm-slider-row input {
+  width: 100%;
+  accent-color: #10b981;
+}
+
+.najm-formation-row,
+.najm-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  gap: 6px;
+}
+
+.najm-toggle-row input {
+  accent-color: #10b981;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.najm-color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.najm-color-group {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.najm-color-team {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.najm-color-inputs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.najm-color-inputs label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  color: #cbd5e1;
+}
+
+.najm-color-inputs input[type='color'] {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(248, 250, 252, 0.35);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.najm-preset-row {
+  display: flex;
+  gap: 6px;
+}
+
+.najm-preset-chip {
+  flex: 1;
+  padding: 5px 6px;
+  font-size: 0.65rem;
+}
+
+.najm-glb-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.najm-glb-status {
+  font-size: 0.68rem;
+  color: #93c5fd;
+  line-height: 1.3;
+}
+
+/* LEFT: 360-DEGREE CIRCULAR ANALOG JOYSTICK */
+.najm-joy-zone {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  width: 136px;
+  height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.najm-joy-ring {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.62);
+  border: 2px solid rgba(248, 250, 252, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.najm-joy-knob {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f8fafc, #94a3b8);
+  border: 2px solid #0f172a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* RIGHT: PLAYSTATION-INSPIRED 4-BUTTON GEOMETRIC PAD */
+.najm-action-pad {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  transform-origin: bottom right;
+  pointer-events: auto;
+}
+
+.najm-shoulders {
+  display: flex;
+  gap: 6px;
+}
+
+.najm-shoulder-btn {
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  padding: 5px 10px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.najm-shoulder-btn.pressed {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.najm-diamond {
+  position: relative;
+  width: 162px;
+  height: 150px;
+}
+
+.najm-geo-btn {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.82);
+  border: 2px solid rgba(248, 250, 252, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.08s ease;
+}
+
+.najm-geo-btn.pressed {
+  transform: scale(0.9);
+  background: rgba(30, 41, 59, 0.98);
+  border-color: #facc15;
+}
+
+.najm-geo-sub {
+  font-size: 0.52rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.geo-tri {
+  top: 0;
+  left: 53px;
+}
+.geo-squ {
+  top: 47px;
+  left: 0;
+}
+.geo-cir {
+  top: 47px;
+  right: 0;
+}
+.geo-cro {
+  bottom: 0;
+  left: 53px;
+}
+
+/* MODALS */
+.najm-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 10, 20, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: auto;
+  z-index: 40;
+}
+
+.najm-modal-card {
+  width: min(400px, 92vw);
+  background: #0b1628;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.najm-modal-card h2 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.9rem;
+}
+
+.najm-modal-card p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.najm-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* UNITY 6 PHASE 1 MODAL */
+.najm-unity-sheet {
+  width: min(920px, 96vw);
+  max-height: 88vh;
+  background: #091322;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.najm-unity-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.najm-unity-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+}
+
+.najm-unity-header h2 {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+}
+
+.najm-unity-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #0d1a2e;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.najm-tab-btn {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.najm-tab-btn.active {
+  background: #10b981;
+  color: #042f2e;
+  border-color: #10b981;
+}
+
+.najm-unity-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: text;
+}
+
+.najm-spec-card {
+  background: #0f1d33;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.najm-spec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.najm-spec-head h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #f8fafc;
+}
+
+.najm-spec-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #1e293b;
+  color: #facc15;
+}
+
+.najm-spec-text,
+.najm-code-block {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  user-select: text;
+}
+
+.najm-code-block {
+  background: #070e1a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #93c5fd;
+}
+
+.najm-file-summary {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}

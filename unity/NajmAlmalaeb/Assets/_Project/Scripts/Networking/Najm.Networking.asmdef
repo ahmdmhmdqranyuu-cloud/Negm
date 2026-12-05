@@ -1,0 +1,25 @@
+{
+  "name": "Najm.Networking",
+  "rootNamespace": "NajmAlmalaeb.Networking",
+  "references": [
+    "Najm.Core",
+    "Najm.Gameplay",
+    "Unity.Netcode.Runtime",
+    "Unity.Networking.Transport",
+    "Unity.Services.Core",
+    "Unity.Services.Authentication",
+    "Unity.Services.Multiplayer",
+    "Unity.Services.Matchmaker",
+    "Unity.Services.Relay",
+    "Unity.Services.Lobbies"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
